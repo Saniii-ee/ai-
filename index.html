@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exam Notes – Unit 2 & Unit 3</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; font-size: 15px; line-height: 1.7; background: #f5f5f0; color: #1a1a1a; }
+  .toc { background: #1a237e; color: #fff; padding: 24px 32px; }
+  .toc h1 { font-size: 22px; margin-bottom: 6px; }
+  .toc p { font-size: 13px; opacity: 0.8; margin-bottom: 14px; }
+  .toc a { color: #90caf9; font-size: 14px; display: block; margin: 3px 0; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .chapter { padding: 28px 32px 10px; max-width: 860px; margin: 0 auto; }
+  .chapter-header { background: linear-gradient(90deg, #283593, #1565c0); color: #fff; border-radius: 10px; padding: 18px 24px; margin-bottom: 22px; }
+  .chapter-header h2 { font-size: 20px; margin-bottom: 4px; }
+  .chapter-header p { font-size: 13px; opacity: 0.85; }
+  .section { margin-bottom: 24px; background: #fff; border-radius: 8px; border: 1px solid #e0e0e0; overflow: hidden; }
+  .section-title { background: #e8eaf6; border-left: 5px solid #3949ab; padding: 10px 16px; font-size: 16px; font-weight: bold; color: #1a237e; }
+  .section-body { padding: 16px 20px; }
+  .subsection { margin-bottom: 18px; }
+  .subsection-title { font-size: 14px; font-weight: bold; color: #283593; border-bottom: 1px dashed #c5cae9; padding-bottom: 4px; margin-bottom: 10px; }
+  ul, ol { padding-left: 22px; }
+  li { margin-bottom: 5px; }
+  .highlight { background: #fff9c4; border-left: 4px solid #f9a825; padding: 10px 14px; border-radius: 4px; margin: 10px 0; font-size: 14px; }
+  .formula { background: #e8f5e9; border: 1px solid #a5d6a7; border-radius: 6px; padding: 10px 16px; margin: 10px 0; font-family: monospace; font-size: 14px; color: #1b5e20; }
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0; }
+  .compare-table th { background: #3949ab; color: #fff; padding: 8px 12px; text-align: left; }
+  .compare-table td { padding: 8px 12px; border-bottom: 1px solid #e0e0e0; vertical-align: top; }
+  .compare-table tr:nth-child(even) td { background: #f5f5f5; }
+  .memory-tip { background: #fce4ec; border-left: 4px solid #e91e63; padding: 10px 14px; border-radius: 4px; margin: 10px 0; font-size: 13.5px; }
+  .memory-tip strong { color: #880e4f; }
+  .keyword { display: inline-block; background: #e3f2fd; color: #0d47a1; padding: 1px 8px; border-radius: 20px; font-size: 12.5px; margin: 2px; border: 1px solid #90caf9; }
+  .step-box { display: flex; align-items: flex-start; gap: 12px; margin: 8px 0; }
+  .step-num { background: #3949ab; color: #fff; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: bold; flex-shrink: 0; margin-top: 2px; }
+  .step-content { flex: 1; }
+  .step-content strong { color: #1a237e; }
+  .warn-box { background: #fff3e0; border-left: 4px solid #ff9800; padding: 10px 14px; border-radius: 4px; margin: 10px 0; font-size: 13.5px; }
+  .chapter2-accent .section-title { background: #e8eaf6; border-left-color: #3949ab; color: #1a237e; }
+  .chapter3-accent .section-title { background: #e0f2f1; border-left-color: #00796b; color: #004d40; }
+  .chapter3-accent .chapter-header { background: linear-gradient(90deg, #00695c, #00897b); }
+  .chapter3-accent .subsection-title { color: #00695c; }
+  .chapter3-accent .highlight { background: #e0f7fa; border-left-color: #0097a7; }
+  .chapter3-accent .memory-tip { background: #f3e5f5; border-left-color: #7b1fa2; }
+  .chapter3-accent .memory-tip strong { color: #4a148c; }
+  .chapter3-accent .keyword { background: #e0f2f1; color: #004d40; border-color: #80cbc4; }
+  .chapter3-accent .compare-table th { background: #00796b; }
+  .divider { height: 3px; background: linear-gradient(90deg, #3949ab, #00897b); margin: 10px 0 26px; border-radius: 2px; max-width: 860px; margin-left: auto; margin-right: auto; }
+  @media print { body { background: #fff; } .toc { background: #1a237e !important; -webkit-print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+
+<div class="toc">
+  <h1>📚 Exam Notes – Unit 2 &amp; Unit 3</h1>
+  <p>AI Student Handbook Class XII · Everything you need to ace your exam</p>
+  <a href="#unit2">▶ Unit 2: Data Science Methodology</a>
+  <a href="#unit2-steps">  → 10 Steps of Data Science Methodology</a>
+  <a href="#unit2-validation">  → Model Validation (Train-Test Split &amp; K-Fold)</a>
+  <a href="#unit2-metrics">  → Evaluation Metrics (Classification &amp; Regression)</a>
+  <a href="#unit3">▶ Unit 3: Making Machines See (Computer Vision)</a>
+  <a href="#unit3-working">  → How Machines See / Digital Images</a>
+  <a href="#unit3-process">  → CV Process: 5 Stages</a>
+  <a href="#unit3-apps">  → Applications, Challenges &amp; Future</a>
+  <a href="#unit3-opencv">  → OpenCV (Advanced)</a>
+  <a href="#quickfire">▶ Quick-Fire Summary &amp; Exam Tips</a>
+</div>
+
+<!-- ===================== UNIT 2 ===================== -->
+<div id="unit2" class="chapter chapter2-accent">
+  <div class="chapter-header">
+    <h2>Unit 2: Data Science Methodology – An Analytic Approach</h2>
+    <p>Based on John B. Rollins (IBM Analytics) · 10 steps · 5 modules</p>
+  </div>
+
+  <!-- INTRO -->
+  <div class="section">
+    <div class="section-title">2.1 What Is Data Science Methodology?</div>
+    <div class="section-body">
+      <ul>
+        <li>A <strong>methodology</strong> gives the Data Scientist a framework for designing an AI project — it decides methods, processes, and strategies to get the correct output.</li>
+        <li>It is a <strong>process with a prescribed sequence of iterative steps</strong> that data scientists follow to approach a problem and find a solution.</li>
+        <li>Proposed by <strong>John Rollins, Data Scientist at IBM Analytics</strong>.</li>
+        <li>Consists of <strong>10 steps</strong> organized into <strong>5 modules</strong>.</li>
+      </ul>
+      <div class="highlight">🔑 Key: Data Science Methodology enables the capacity to handle and comprehend the data in a systematic way.</div>
+
+      <div class="subsection">
+        <div class="subsection-title">The 5 Modules (each has 2 stages)</div>
+        <div class="step-box"><div class="step-num">1</div><div class="step-content"><strong>From Problem to Approach</strong> — Business Understanding → Analytic Approach</div></div>
+        <div class="step-box"><div class="step-num">2</div><div class="step-content"><strong>From Requirements to Collection</strong> — Data Requirements → Data Collection</div></div>
+        <div class="step-box"><div class="step-num">3</div><div class="step-content"><strong>From Understanding to Preparation</strong> — Data Understanding → Data Preparation</div></div>
+        <div class="step-box"><div class="step-num">4</div><div class="step-content"><strong>From Modelling to Evaluation</strong> — AI Modelling → Evaluation</div></div>
+        <div class="step-box"><div class="step-num">5</div><div class="step-content"><strong>From Deployment to Feedback</strong> — Deployment → Feedback</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10 STEPS -->
+  <div id="unit2-steps" class="section">
+    <div class="section-title">2.2 All 10 Steps in Detail</div>
+    <div class="section-body">
+
+      <!-- Step 1 -->
+      <div class="subsection">
+        <div class="subsection-title">Step 1: Business Understanding (Problem Scoping)</div>
+        <ul>
+          <li><em>Key Question: "What is the problem you are trying to solve?"</em></li>
+          <li>Understand the customer's problem by asking questions and engaging with <strong>stakeholders</strong>.</li>
+          <li>Identify the <strong>objectives</strong> that support the customer's goal.</li>
+          <li>Also known as <strong>Problem Scoping and Defining</strong>.</li>
+          <li>Tools used: <strong>5W1H Problem Canvas</strong> and <strong>DT (Design Thinking) Framework</strong>.</li>
+          <li>Create a comprehensive list of business needs.</li>
+        </ul>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="subsection">
+        <div class="subsection-title">Step 2: Analytic Approach</div>
+        <ul>
+          <li><em>Key Question: "How can you use the data to answer the question?"</em></li>
+          <li>After the problem is clear, the data scientist defines the <strong>analytical approach</strong>.</li>
+          <li>Ask clarifying questions to pick the most appropriate path.</li>
+        </ul>
+        <p style="margin: 8px 0 4px; font-weight: bold; font-size: 13.5px;">Types of questions to determine approach:</p>
+        <ul>
+          <li>"Do I need to find how much or how many?" → <span class="keyword">Regression</span></li>
+          <li>"Which category does the data belong to?" → <span class="keyword">Classification</span></li>
+          <li>"Can the data be grouped?" → <span class="keyword">Clustering</span></li>
+          <li>"Is there any unusual pattern?" → <span class="keyword">Anomaly Detection</span></li>
+          <li>"Which option should be given to the customer?" → <span class="keyword">Recommendation</span></li>
+        </ul>
+        <p style="margin: 10px 0 6px; font-weight: bold; font-size: 13.5px;">4 Types of Analytics:</p>
+        <table class="compare-table">
+          <tr><th>Type</th><th>Focus</th><th>Purpose</th><th>Example</th></tr>
+          <tr><td><strong>Descriptive</strong></td><td>What happened?</td><td>Summarize past data; find patterns/trends using charts, mean, median, mode, variance, SD</td><td>Average marks of students; last year's sales analysis</td></tr>
+          <tr><td><strong>Diagnostic</strong></td><td>Why did it happen?</td><td>Root cause analysis, hypothesis testing, correlation analysis</td><td>Why did sales drop? Poor customer service? Low quality?</td></tr>
+          <tr><td><strong>Predictive</strong></td><td>What will happen?</td><td>Use past data to predict future using regression, classification, clustering</td><td>Forecast sales, demand, inventory</td></tr>
+          <tr><td><strong>Prescriptive</strong></td><td>What should we do?</td><td>Recommend best action using optimization, simulation, decision analysis</td><td>Optimize pricing/marketing strategy for festival season</td></tr>
+        </table>
+        <div class="memory-tip"><strong>Memory Trick:</strong> "What, Why, What-will, What-should" = Descriptive → Diagnostic → Predictive → Prescriptive</div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="subsection">
+        <div class="subsection-title">Step 3: Data Requirements</div>
+        <ul>
+          <li><em>Key Question: "What are the data requirements?"</em></li>
+          <li>Requirements depend on the <strong>analytic approach</strong> chosen in Step 2.</li>
+          <li><strong>5W1H</strong> questioning method is used here also.</li>
+          <li>Identify: type of data needed, format, sources, and preprocessing steps.</li>
+        </ul>
+        <p style="margin: 8px 0 4px; font-weight: bold; font-size: 13.5px;">3 Types of Data:</p>
+        <ul>
+          <li><span class="keyword">Structured</span> — organized in tables (e.g., customer databases)</li>
+          <li><span class="keyword">Unstructured</span> — no predefined structure (e.g., social media posts, images)</li>
+          <li><span class="keyword">Semi-structured</span> — some organization (e.g., emails, XML files)</li>
+        </ul>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="subsection">
+        <div class="subsection-title">Step 4: Data Collection</div>
+        <ul>
+          <li><em>Key Question: "What occurs during data collection?"</em></li>
+          <li>Systematic process of gathering observations or measurements.</li>
+          <li>In this phase, data requirements are <strong>revised</strong> and decisions made about more/less data.</li>
+        </ul>
+        <table class="compare-table">
+          <tr><th>Primary Data Source</th><th>Secondary Data Source</th></tr>
+          <tr><td>Original/firsthand; collected via direct observation, experimentation, surveys, interviews, IoT sensors, feedback forms, marketing campaigns</td><td>Already stored and ready for use; books, journals, websites, internal databases; collected via web scraping, social media tracking, satellite tracking</td></tr>
+          <tr><td>Raw, unprocessed, unbiased</td><td>Online sources: data.gov, World Bank, UNICEF, Kaggle, WHO, Google</td></tr>
+        </table>
+        <div class="highlight">Note: Data Collection may be revisited after Data Understanding if gaps are found.</div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="subsection">
+        <div class="subsection-title">Step 5: Data Understanding</div>
+        <ul>
+          <li><em>Key Question: "Is the data collected representative of the problem to be solved?"</em></li>
+          <li>Encompasses all activities related to <strong>constructing the dataset</strong>.</li>
+          <li>Check relevance, comprehensiveness, and suitability of data.</li>
+          <li>Techniques used: <strong>Descriptive Statistics</strong> (univariate analysis, pairwise correlation) and <strong>Visualization</strong> (Histogram).</li>
+          <li>Assess content, quality, and get initial insights from data.</li>
+        </ul>
+      </div>
+
+      <!-- Step 6 -->
+      <div class="subsection">
+        <div class="subsection-title">Step 6: Data Preparation</div>
+        <ul>
+          <li><em>Key Question: "What additional work is required to manipulate and work with the data?"</em></li>
+          <li>Build the final dataset that will be used in modelling.</li>
+          <li>Data is transformed into a <strong>state easier to work with</strong>.</li>
+          <li><strong>Most time-consuming step</strong> among all Data Science stages.</li>
+        </ul>
+        <p style="margin: 8px 0 4px; font-weight: bold; font-size: 13.5px;">Activities in Data Preparation:</p>
+        <ul>
+          <li><strong>Data Cleaning</strong> — deal with invalid/missing values, remove duplicates, assign suitable format</li>
+          <li><strong>Combine data</strong> from multiple sources (archives, tables, platforms)</li>
+          <li><strong>Transform data</strong> into meaningful input variables</li>
+        </ul>
+        <div class="highlight">
+          <strong>Feature Engineering</strong> — Part of Data Preparation. The process of selecting, modifying, or creating new features (variables) from raw data to improve the performance of ML models.<br>
+          <em>Example: From "Year Built" → create "Age of House" = Current Year − Year Built</em>
+        </div>
+      </div>
+
+      <!-- Step 7 -->
+      <div class="subsection">
+        <div class="subsection-title">Step 7: AI Modelling</div>
+        <ul>
+          <li><em>Key Question: "In what way can the data be visualized to get to the required answer?"</em></li>
+          <li>Uses the initial version of the prepared dataset.</li>
+          <li>Focuses on developing models according to the analytic approach defined earlier.</li>
+          <li>Modelling process is <strong>usually iterative</strong>.</li>
+          <li>Data scientists test <strong>multiple algorithms</strong> to find the best model.</li>
+          <li>Uses a <strong>training set</strong> — historical data with known outcomes — to calibrate the model.</li>
+        </ul>
+        <table class="compare-table">
+          <tr><th>Descriptive Modelling</th><th>Predictive Modelling</th></tr>
+          <tr><td>Summarizes and understands characteristics of a dataset WITHOUT making predictions</td><td>Uses past data and statistical algorithms to predict FUTURE outcomes or values</td></tr>
+          <tr><td>Goal: Describe the data (what is happening)</td><td>Goal: Predict future behavior or trends</td></tr>
+          <tr><td>Techniques: Summary Stats (Mean, Median, Mode, SD, Variance, Range, Percentiles); Visualizations (Bar chart, Histogram, Pie chart, Box plot, Scatter plot)</td><td>Techniques: Regression, Classification, Time-Series Forecasting</td></tr>
+        </table>
+      </div>
+
+      <!-- Step 8 -->
+      <div class="subsection">
+        <div class="subsection-title">Step 8: Evaluation</div>
+        <ul>
+          <li><em>Key Question: "Does the model really answer the initial question or does it need adjustment?"</em></li>
+          <li>Assessing how well a model performs after training.</li>
+          <li>Uses test data to measure metrics like <strong>accuracy, precision, recall, F1 score</strong>.</li>
+        </ul>
+        <p style="margin: 8px 0 4px; font-weight: bold; font-size: 13.5px;">Two Main Phases of Model Evaluation:</p>
+        <ul>
+          <li><strong>First Phase – Diagnostic Measures:</strong> Ensure the model is working as intended. For predictive models → use decision tree to evaluate output. For descriptive models → apply testing set with known outcomes.</li>
+          <li><strong>Second Phase – Statistical Significance Test:</strong> Verify the model accurately processes and interprets data; avoids unnecessary second-guessing when the answer is revealed.</li>
+        </ul>
+      </div>
+
+      <!-- Step 9 -->
+      <div class="subsection">
+        <div class="subsection-title">Step 9: Deployment</div>
+        <ul>
+          <li><em>Key Question: "How does the solution reach the hands of the user?"</em></li>
+          <li>The trained AI model is made available to users in <strong>real-world applications</strong>.</li>
+          <li>Data scientists must make stakeholders familiar with the tool in different scenarios.</li>
+          <li>May be rolled out to a <strong>limited group</strong> of users first (test environment) to build confidence.</li>
+          <li>Frequently requires involvement of <strong>additional internal teams, skills, and technology</strong>.</li>
+        </ul>
+      </div>
+
+      <!-- Step 10 -->
+      <div class="subsection">
+        <div class="subsection-title">Step 10: Feedback</div>
+        <ul>
+          <li><em>Key Question: "Is the problem solved? Has the question been satisfactorily answered?"</em></li>
+          <li>The <strong>last stage</strong> in the methodology.</li>
+          <li>Includes results from deployment, feedback from users/clients, and observations from the deployed environment.</li>
+          <li>Continues <strong>until the model provides satisfactory and acceptable results</strong>.</li>
+          <li>Feedback helps to <strong>refine the model</strong> and assess performance and impact.</li>
+          <li>The process from modelling to feedback is <strong>highly iterative</strong>.</li>
+          <li>Data Scientists may <strong>automate</strong> feedback to speed up the model refresh process.</li>
+        </ul>
+        <div class="highlight">🔑 Throughout Data Science Methodology, each step sets the stage for the next, making it <strong>cyclical</strong> and ensuring refinement at each stage.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODEL VALIDATION -->
+  <div id="unit2-validation" class="section">
+    <div class="section-title">2.3 Model Validation</div>
+    <div class="section-body">
+      <p><strong>What is it?</strong> The step conducted POST model training where the effectiveness of the trained model is assessed using a <strong>testing dataset</strong>.</p>
+      <p style="margin-top: 8px;"><strong>Why is it important?</strong></p>
+      <ul>
+        <li>Enhances model quality</li>
+        <li>Reduces risk of errors</li>
+        <li>Prevents the model from <strong>overfitting</strong> and <strong>underfitting</strong></li>
+      </ul>
+
+      <div class="subsection" style="margin-top: 16px;">
+        <div class="subsection-title">Technique 1: Train-Test Split</div>
+        <ul>
+          <li>Used for classification or regression problems (any supervised learning algorithm).</li>
+          <li>Divides the dataset into <strong>two subsets</strong>:
+            <ul>
+              <li><strong>Training Dataset</strong> — used to fit/train the model (known inputs and outputs)</li>
+              <li><strong>Test Dataset</strong> — used to evaluate the trained model (predictions compared to expected values)</li>
+            </ul>
+          </li>
+          <li>Appropriate when there is a <strong>sufficiently large dataset</strong>.</li>
+          <li>Configuration parameter: <strong>size of train and test sets</strong> (expressed as % between 0 and 1).</li>
+        </ul>
+        <p style="margin: 8px 0 4px; font-weight: bold; font-size: 13.5px;">Common Split Percentages:</p>
+        <ul>
+          <li>Train: <strong>80%</strong>, Test: <strong>20%</strong></li>
+          <li>Train: <strong>70%</strong>, Test: <strong>30%</strong></li>
+          <li>Train: <strong>67%</strong>, Test: <strong>33%</strong></li>
+        </ul>
+        <div class="warn-box">⚠️ There is <strong>NO optimal split percentage</strong>. Consider: computational cost of training, computational cost of evaluation, representation of train set, representation of test set.</div>
+        <p style="margin: 8px 0 4px; font-size: 13.5px;">Python code: <code>X_train, x_test, Y_train, y_test = train_test_split(X, Y, test_size=0.2, shuffle=True, random_state=10)</code></p>
+        <p style="font-size: 13.5px;">Imported from: <code>sklearn.model_selection</code></p>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">Technique 2: K-Fold Cross Validation</div>
+        <ul>
+          <li>Splits data into <strong>k subsets (folds)</strong>.</li>
+          <li>Trains the model on some folds, tests on other folds; repeats this process k times.</li>
+          <li>Each fold is used as a <strong>holdout (validation) set</strong> exactly once.</li>
+          <li><strong>100% of the data</strong> is used as a holdout at some point.</li>
+          <li>Gives a <strong>more accurate measure</strong> of model quality than train-test split.</li>
+          <li>Example: k=5 → 5 folds → each fold = 20% of data → run 5 experiments.</li>
+        </ul>
+        <div class="highlight">In each experiment: 1 fold = holdout (validation), remaining 4 folds = training data.</div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">Train-Test Split vs. Cross Validation</div>
+        <table class="compare-table">
+          <tr><th>Train-Test Split</th><th>Cross Validation</th></tr>
+          <tr><td>Normally applied on <strong>large datasets</strong></td><td>Normally applied on <strong>small datasets</strong></td></tr>
+          <tr><td>Divides data into training set and testing set</td><td>Divides data into subsets (folds), trains on some, evaluates on remaining</td></tr>
+          <tr><td>Clear demarcation on training data and testing data</td><td>Every data point at some stage could be in either testing or training dataset</td></tr>
+          <tr><td>Faster (less computation)</td><td>Takes more time to run (estimates models once for each fold)</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- EVALUATION METRICS -->
+  <div id="unit2-metrics" class="section">
+    <div class="section-title">2.4 Model Performance – Evaluation Metrics</div>
+    <div class="section-body">
+      <p>Evaluation metrics help assess performance of a trained model on a test dataset. Different metrics for different types of supervised learning.</p>
+
+      <div class="subsection" style="margin-top: 14px;">
+        <div class="subsection-title">Metrics for Classification Problems</div>
+
+        <p style="font-weight: bold; margin-bottom: 6px;">1. Confusion Matrix</p>
+        <p>A table used to evaluate the performance of a classification model. For binary classification (N=2), it creates a 2×2 matrix.</p>
+        <table class="compare-table" style="width: 400px;">
+          <tr><th>Term</th><th>Meaning</th></tr>
+          <tr><td><strong>TP (True Positive)</strong></td><td>Model predicted YES, actual was YES ✓</td></tr>
+          <tr><td><strong>TN (True Negative)</strong></td><td>Model predicted NO, actual was NO ✓</td></tr>
+          <tr><td><strong>FP (False Positive)</strong></td><td>Model predicted YES, actual was NO ✗</td></tr>
+          <tr><td><strong>FN (False Negative)</strong></td><td>Model predicted NO, actual was YES ✗</td></tr>
+        </table>
+
+        <p style="font-weight: bold; margin: 14px 0 6px;">2. Precision</p>
+        <p>Measures: "What proportion of predicted Positives is truly Positive?"</p>
+        <div class="formula">Precision = TP / (TP + FP)</div>
+        <p style="font-size: 13.5px;">Precision should be as high as possible.</p>
+
+        <p style="font-weight: bold; margin: 14px 0 6px;">3. Recall</p>
+        <p>Measures: "What proportion of actual Positives is correctly classified?"</p>
+        <div class="formula">Recall = TP / (TP + FN)</div>
+
+        <p style="font-weight: bold; margin: 14px 0 6px;">4. F1 Score</p>
+        <p>A good F1 score means low false positives AND low false negatives. F1 = 1 → perfect, F1 = 0 → total failure.</p>
+        <div class="formula">F1 = 2 × (Precision × Recall) / (Precision + Recall)</div>
+
+        <p style="font-weight: bold; margin: 14px 0 6px;">5. Accuracy</p>
+        <div class="formula">Accuracy = (TP + TN) / (TP + FP + FN + TN)</div>
+        <div class="formula">Accuracy = Number of correct predictions / Total number of predictions</div>
+
+        <div class="memory-tip"><strong>Example from textbook:</strong> TP=35, TN=50, FP=10, FN=5 → Precision: 77.8%, Recall: 87.5%, F1 Score: 82.3%, Accuracy: 85%</div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">Metrics for Regression Problems</div>
+        <table class="compare-table">
+          <tr><th>Metric</th><th>Full Form</th><th>Description</th><th>Key Note</th></tr>
+          <tr><td><strong>MAE</strong></td><td>Mean Absolute Error</td><td>Sum of absolute differences between predictions and actual values</td><td>Value of 0 = perfect predictions (no error)</td></tr>
+          <tr><td><strong>MSE</strong></td><td>Mean Square Error</td><td>Mean (average) of squared distances between target variable and predicted values. Most commonly used.</td><td>Penalizes large errors more than small errors</td></tr>
+          <tr><td><strong>RMSE</strong></td><td>Root Mean Square Error</td><td>Standard deviation of the residuals (prediction errors)</td><td>Preferred over MSE because it is in the same units as the target variable — easier to interpret</td></tr>
+        </table>
+        <div class="highlight">
+          <strong>Example from textbook (MSE & RMSE calculation):</strong><br>
+          Predicted: 14, 19, 17, 13, 12, 7, 24, 23, 17, 18 | Actual: 17, 18, 18, 15, 18, 11, 20, 18, 13, 19<br>
+          Sum of Squared Residuals = 125 → <strong>MSE = 12.5</strong> → <strong>RMSE = 3.54</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OBJECTIVE Q ANSWERS -->
+  <div class="section">
+    <div class="section-title">⭐ Key Answers for Objective Questions (Unit 2)</div>
+    <div class="section-body">
+      <ol>
+        <li>Hardest stage in Data Science Methodology → <strong>Data Preparation</strong></li>
+        <li>Business Sponsors define problem from a <strong>Business</strong> perspective</li>
+        <li>A <strong>Training set</strong> is a set of historical data where outcomes are already known</li>
+        <li>A <strong>Test set</strong> is used to evaluate the fit ML model</li>
+        <li><code>test_size=0.2</code> means training data = <strong>0.8 (80%)</strong></li>
+        <li>In k-fold, k represents <strong>number of subsets / folds / experiments — all of the above</strong></li>
+        <li><code>train_test_split</code> imported from <strong>sklearn.model_selection</strong></li>
+        <li>Cross-validation gives more reliable results but <strong>takes more time</strong> (ii is incorrect statement)</li>
+        <li>Identifying data content/formats/sources is done in <strong>Data Requirements</strong> step</li>
+        <li>Online data NOT available from: <strong>Edge</strong></li>
+        <li>MSE expanded as: <strong>Mean Square Error</strong> (NOT Median — that's wrong)</li>
+        <li>MSE is preferred with <strong>regression</strong> and penalizes large errors more</li>
+        <li>Data Modelling focuses on models that are either <strong>Predictive or Descriptive</strong></li>
+        <li>Feature Engineering is a part of <strong>Data Preparation</strong></li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ===================== UNIT 3 ===================== -->
+<div id="unit3" class="chapter chapter3-accent">
+  <div class="chapter-header">
+    <h2>Unit 3: Making Machines See (Computer Vision)</h2>
+    <p>Computer Vision · Digital Images · CV Process · Applications · Challenges · OpenCV</p>
+  </div>
+
+  <!-- INTRO -->
+  <div class="section">
+    <div class="section-title">3.1 Introduction to Computer Vision</div>
+    <div class="section-body">
+      <ul>
+        <li><strong>Computer Vision (CV)</strong> is a field of Artificial Intelligence (AI) that uses <strong>sensing devices</strong> and <strong>deep learning models</strong> to help systems understand and interpret the visual world.</li>
+        <li>Also called <strong>Machine Vision</strong>.</li>
+        <li>CV is similar to human vision — it trains machines with cameras, data, and algorithms similar to retinas, optic nerves, and a visual cortex in humans.</li>
+        <li>CV derives meaningful information from <strong>digital images, videos, and other visual input</strong> and makes recommendations or takes actions accordingly.</li>
+      </ul>
+      <div class="highlight">
+        🔑 CV systems can <strong>surpass human capabilities</strong> due to its speed, objectivity, continuity, accuracy, and scalability.<br>
+        Latest deep learning models achieve <strong>above human-level accuracy</strong> in facial recognition, object detection, and image classification.
+      </div>
+
+      <div class="subsection" style="margin-top: 14px;">
+        <div class="subsection-title">Why is CV needed?</div>
+        <ul>
+          <li>Internet is predominantly text-based; indexing and searching images present a distinct challenge.</li>
+          <li>Traditionally, information from images relied on <strong>manually provided meta descriptions</strong>.</li>
+          <li>Traditional algorithms cannot easily interpret image content; computers need additional capabilities.</li>
+          <li>Just as children learn by repeatedly viewing images to memorize objects, computers need similar development.</li>
+          <li><strong>Indexing images</strong> = organizing image data by features like colour, texture, shape, or metadata for quick retrieval.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIGITAL IMAGES -->
+  <div id="unit3-working" class="section">
+    <div class="section-title">3.2 Working of Computer Vision – Digital Images</div>
+    <div class="section-body">
+
+      <div class="subsection">
+        <div class="subsection-title">3.2.1 What is a Digital Image?</div>
+        <ul>
+          <li>A picture stored on a computer in the form of a <strong>sequence of numbers</strong> that computers can understand.</li>
+          <li>Can be created via design software (Paint, Photoshop), digital cameras, or scanners.</li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">3.2.2 Interpretation of Images in Digital Form</div>
+        <ul>
+          <li>A computer perceives an image as a collection of tiny squares called <strong>pixels</strong> (short for "picture element").</li>
+          <li>During <strong>digitization</strong>, an image is converted into a grid of pixels.</li>
+          <li><strong>Resolution</strong> = number of pixels; higher resolution = more detailed image, closer to original scene.</li>
+        </ul>
+        <p style="font-weight: bold; margin: 10px 0 6px; font-size: 13.5px;">Pixel Values:</p>
+        <ul>
+          <li><strong>Monochrome (Black &amp; White) images:</strong> pixel value ranges from <strong>0 to 255</strong> — 0 = Black, 255 = White.</li>
+          <li><strong>1 byte = 8 bits</strong>, so total binary numbers = 2⁸ = <strong>256</strong> (values 0–255).</li>
+        </ul>
+        <div class="formula">00000000 = 0 (Black) | 11111111 = 255 (White)</div>
+        <ul>
+          <li><strong>Colour images</strong> use the <strong>RGB colour model</strong> (Red, Green, Blue).</li>
+          <li>Each colour channel can have a value from <strong>0 to 255</strong>.</li>
+          <li>Total possible colours = 256 × 256 × 256 = <strong>over 16 million colours</strong>.</li>
+        </ul>
+        <div class="memory-tip"><strong>Remember:</strong> Grayscale = 1 channel (0–255). Colour = 3 channels (R, G, B) each 0–255. Total colours &gt; 16 million.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CV PROCESS -->
+  <div id="unit3-process" class="section">
+    <div class="section-title">3.3 Computer Vision Process – 5 Stages</div>
+    <div class="section-body">
+
+      <!-- Stage 1 -->
+      <div class="subsection">
+        <div class="subsection-title">Stage 1: Image Acquisition</div>
+        <ul>
+          <li>The <strong>initial stage</strong> in the CV process — captures the raw visual data.</li>
+          <li>Digital images acquired via: digital cameras, scanning physical photos/documents, design software.</li>
+          <li>The quality and characteristics of acquired images <strong>greatly influence</strong> the effectiveness of subsequent processing.</li>
+          <li><strong>Higher resolution</strong> devices = finer details, clearer images.</li>
+          <li>Factors affecting quality: <strong>lighting conditions</strong> (low-light = poor quality) and <strong>angles</strong>.</li>
+          <li>In scientific/medical fields: <strong>MRI</strong> (Magnetic Resonance Imaging) and <strong>CT</strong> (Computed Tomography) scans.</li>
+        </ul>
+      </div>
+
+      <!-- Stage 2 -->
+      <div class="subsection">
+        <div class="subsection-title">Stage 2: Preprocessing</div>
+        <p>Aims to <strong>enhance the quality</strong> of the acquired image. Common techniques:</p>
+        <table class="compare-table">
+          <tr><th>Technique</th><th>What it does</th><th>Example</th></tr>
+          <tr><td><strong>Noise Reduction</strong></td><td>Removes unwanted elements: blurriness, random spots, distortions. Makes image clearer.</td><td>Removing grainy effects in low-light photos</td></tr>
+          <tr><td><strong>Image Normalization</strong></td><td>Standardizes pixel values across images for consistency (e.g., 0–1 or -1 to 1 range). Helps model learn better.</td><td>Scaling pixel values from 0–255 to 0–1</td></tr>
+          <tr><td><strong>Resizing/Cropping</strong></td><td>Changes size/aspect ratio to make images uniform, ensuring all have same dimensions.</td><td>Resizing all images to 224×224 pixels before feeding into neural network</td></tr>
+          <tr><td><strong>Histogram Equalization</strong></td><td>Adjusts brightness and contrast; spreads pixel intensity values evenly; enhances details in dark/bright areas.</td><td>Making a low-contrast image look sharper and more detailed</td></tr>
+        </table>
+        <p style="margin: 10px 0 6px; font-size: 13.5px;"><strong>Main goals of preprocessing:</strong></p>
+        <ul>
+          <li>Removing noise (disturbances)</li>
+          <li>Highlighting important features</li>
+          <li>Ensuring consistency and uniformity across the dataset</li>
+        </ul>
+        <div class="highlight">⚠️ Edge detection and corner detection are NOT part of preprocessing — they belong to Feature Extraction (Stage 3). This is a common exam trick!</div>
+      </div>
+
+      <!-- Stage 3 -->
+      <div class="subsection">
+        <div class="subsection-title">Stage 3: Feature Extraction</div>
+        <p>Identifying and extracting <strong>relevant visual patterns or attributes</strong> from the preprocessed image.</p>
+        <table class="compare-table">
+          <tr><th>Feature Extraction Technique</th><th>Description</th></tr>
+          <tr><td><strong>Edge Detection</strong></td><td>Identifies boundaries between different regions where there is a significant change in intensity. Highlights object boundaries. Detects abrupt changes in pixel intensity.</td></tr>
+          <tr><td><strong>Corner Detection</strong></td><td>Identifies points where two or more edges meet. Areas of high curvature. Focused on identifying sharp changes in image gradients (often corners/junctions of objects).</td></tr>
+          <tr><td><strong>Texture Analysis</strong></td><td>Extracts features like smoothness, roughness, or repetition in an image.</td></tr>
+          <tr><td><strong>Colour-based Feature Extraction</strong></td><td>Quantifies colour distributions within the image; enables discrimination between different objects based on colour characteristics.</td></tr>
+        </table>
+        <div class="highlight">In deep learning-based approaches, feature extraction is often performed <strong>automatically by CNNs (Convolutional Neural Networks)</strong> during training.</div>
+        <div class="memory-tip">
+          <strong>Red Fort Security Example (Competency Question):</strong><br>
+          a. Unattended large bag near crowded entrance → <strong>Texture Analysis</strong> (shape/object identification)<br>
+          b. Person climbing wall at blind spot → <strong>Edge Detection</strong> (boundary/movement at edge)<br>
+          c. People pushing/shoving in congested area → <strong>Corner Detection</strong> (motion tracking at junctions)<br>
+          d. Wanted person with red scarf → <strong>Colour-based Feature Extraction</strong>
+        </div>
+      </div>
+
+      <!-- Stage 4 -->
+      <div class="subsection">
+        <div class="subsection-title">Stage 4: Detection / Segmentation</div>
+        <p>Identifying objects or regions of interest within an image. Applications: autonomous driving, medical imaging, object tracking.</p>
+        <p style="font-weight: bold; margin: 10px 0 6px;">Categorized into two tasks:</p>
+
+        <p style="font-weight: bold; font-size: 13.5px; margin: 8px 0;">A. Single Object Tasks:</p>
+        <ul>
+          <li><strong>Classification:</strong> Determining the category/class to which a single object belongs.
+            <ul>
+              <li><span class="keyword">KNN (K-Nearest Neighbour)</span> → for supervised classification</li>
+              <li><span class="keyword">K-means clustering</span> → for unsupervised classification</li>
+            </ul>
+          </li>
+          <li><strong>Classification + Localization:</strong> Classifying the object AND locating it by predicting <strong>bounding boxes</strong> that tightly enclose it.</li>
+        </ul>
+
+        <p style="font-weight: bold; font-size: 13.5px; margin: 8px 0;">B. Multiple Object Tasks:</p>
+        <ul>
+          <li><strong>Object Detection:</strong> Identifying and locating MULTIPLE objects within an image.
+            <ul>
+              <li>Analyses the entire image; draws <strong>bounding boxes</strong> around detected objects with class labels.</li>
+              <li>Difference from classification: Classification considers the image as a WHOLE and determines its class; Detection identifies DIFFERENT objects in the image and classifies ALL of them.</li>
+              <li>Algorithms: <span class="keyword">R-CNN</span>, <span class="keyword">R-FCN</span>, <span class="keyword">YOLO (You Only Look Once)</span>, <span class="keyword">SSD (Single Shot Detector)</span></li>
+            </ul>
+          </li>
+          <li><strong>Image Segmentation:</strong> Creates a <strong>mask</strong> around similar characteristic pixels and identifies their class.
+            <ul>
+              <li>Assigns a class to each <strong>pixel</strong> — pixel-wise mask is created for each object.</li>
+              <li>Helps identify each object separately. Uses <strong>Edge Detection</strong> technique.</li>
+              <li>Two popular types:</li>
+            </ul>
+          </li>
+        </ul>
+
+        <table class="compare-table" style="margin-top: 6px;">
+          <tr><th>Semantic Segmentation</th><th>Instance Segmentation</th></tr>
+          <tr><td>Classifies pixels belonging to a particular <strong>class</strong></td><td>Classifies pixels belonging to a particular <strong>instance</strong></td></tr>
+          <tr><td>Objects belonging to the SAME class are NOT differentiated</td><td>All objects in the image are differentiated even if they belong to the SAME class</td></tr>
+          <tr><td>Example: All pixels identified as "animals" but type of animal not distinguished</td><td>Example: Pixels of each individual animal separately masked even if all are the same type</td></tr>
+        </table>
+        <div class="memory-tip"><strong>Memory Aid:</strong> Semantic = Class-level (same class = same color). Instance = Individual-level (each object gets its own color even if same class).</div>
+      </div>
+
+      <!-- Stage 5 -->
+      <div class="subsection">
+        <div class="subsection-title">Stage 5: High-Level Processing</div>
+        <ul>
+          <li>The <strong>final stage</strong> of computer vision.</li>
+          <li>Interprets and extracts <strong>meaningful information</strong> from detected objects/regions.</li>
+          <li>Tasks: recognizing objects, understanding scenes, analysing the context of visual content.</li>
+          <li>Through sophisticated algorithms and ML techniques, computers can:
+            <ul>
+              <li>Identify and categorize objects</li>
+              <li>Infer relationships between elements in a scene</li>
+              <li>Derive insights from complex visual data</li>
+            </ul>
+          </li>
+          <li><strong>Empowers</strong> CV systems to extract valuable insights and drive intelligent decision-making (autonomous driving to medical diagnostics).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATIONS -->
+  <div id="unit3-apps" class="section">
+    <div class="section-title">3.4 Applications of Computer Vision</div>
+    <div class="section-body">
+      <table class="compare-table">
+        <tr><th>Application</th><th>How CV is Used</th></tr>
+        <tr><td><strong>Facial Recognition</strong></td><td>Facebook uses it to detect and tag users in photos</td></tr>
+        <tr><td><strong>Healthcare</strong></td><td>Evaluating cancerous tumours, identifying diseases/abnormalities, object detection in medical imaging</td></tr>
+        <tr><td><strong>Self-driving Vehicles</strong></td><td>Makes sense of surroundings; captures video from different angles; detects other cars and objects, reads traffic signals, pedestrian paths</td></tr>
+        <tr><td><strong>OCR (Optical Character Recognition)</strong></td><td>Extracts printed or handwritten text from visual data such as images or documents (invoices, bills, articles)</td></tr>
+        <tr><td><strong>Machine Inspection</strong></td><td>Detects machine defects, features, functional flaws; determines inspection goals; identifies irregularities in manufactured products</td></tr>
+        <tr><td><strong>3D Model Building</strong></td><td>Constructs 3D computer models from existing objects; applications in Robotics, Autonomous driving, 3D tracking, AR/VR</td></tr>
+        <tr><td><strong>Surveillance</strong></td><td>Live CCTV footage; identifies suspicious behaviour, dangerous objects; prevents crimes; maintains law and order</td></tr>
+        <tr><td><strong>Fingerprint Recognition &amp; Biometrics</strong></td><td>Detects fingerprints and biometrics to validate a user's identity</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- CHALLENGES -->
+  <div class="section">
+    <div class="section-title">3.5 Challenges of Computer Vision</div>
+    <div class="section-body">
+      <div class="step-box">
+        <div class="step-num" style="background:#e53935;">1</div>
+        <div class="step-content">
+          <strong>Reasoning and Analytical Issues</strong><br>
+          CV requires more than just image identification — it requires accurate interpretation. Robust reasoning and analytical skills are essential for defining attributes within visual content. Without these, extracting meaningful insights becomes challenging.
+        </div>
+      </div>
+      <div class="step-box">
+        <div class="step-num" style="background:#e53935;">2</div>
+        <div class="step-content">
+          <strong>Difficulty in Image Acquisition</strong><br>
+          Hindered by lighting variations, perspectives, and scales. Understanding complex scenes with multiple objects and handling <strong>occlusions</strong> adds to complexity. High-quality image data is crucial.
+        </div>
+      </div>
+      <div class="step-box">
+        <div class="step-num" style="background:#e53935;">3</div>
+        <div class="step-content">
+          <strong>Privacy and Security Concerns</strong><br>
+          Vision-powered surveillance systems raise serious privacy concerns, potentially infringing on individuals' privacy rights. Technologies like facial recognition and detection prompt ethical dilemmas. Regulatory scrutiny and public debate surround their use.
+        </div>
+      </div>
+      <div class="step-box">
+        <div class="step-num" style="background:#e53935;">4</div>
+        <div class="step-content">
+          <strong>Duplicate and False Content</strong><br>
+          Malicious actors can exploit vulnerabilities in image/video processing algorithms to create misleading or fraudulent content. Data breaches → dissemination of duplicate images/videos → misinformation and reputational damage.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FUTURE -->
+  <div class="section">
+    <div class="section-title">3.6 The Future of Computer Vision</div>
+    <div class="section-body">
+      <ul>
+        <li>CV has evolved from basic image processing to complex systems with <strong>human-like precision</strong>.</li>
+        <li>Driven by breakthroughs in <strong>deep learning algorithms</strong> + availability of vast amounts of <strong>labelled training data</strong>.</li>
+        <li>Future possibilities: personalized healthcare diagnostics, immersive AR experiences.</li>
+        <li>Key to unlocking potential: embracing innovation, fostering collaboration, and prioritizing <strong>ethical considerations</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- OPENCV -->
+  <div id="unit3-opencv" class="section">
+    <div class="section-title">3.7 OpenCV (Advanced Learners)</div>
+    <div class="section-body">
+      <ul>
+        <li><strong>OpenCV</strong> = Open-Source Computer Vision Library.</li>
+        <li>A <strong>cross-platform library</strong> for developing real-time computer vision applications.</li>
+        <li>Focus: image processing, video capture, analysis, face detection, object detection, handwriting recognition.</li>
+        <li>Install: <code>pip install opencv-python</code></li>
+      </ul>
+
+      <div class="subsection" style="margin-top: 12px;">
+        <div class="subsection-title">Key OpenCV Functions</div>
+        <table class="compare-table">
+          <tr><th>Function</th><th>Purpose</th></tr>
+          <tr><td><code>cv2.imread('file.jpg')</code></td><td>Load/read an image from disk</td></tr>
+          <tr><td><code>cv2.imshow('title', image)</code></td><td>Display image in a new window</td></tr>
+          <tr><td><code>cv2.waitKey(0)</code></td><td>Wait indefinitely for a key press</td></tr>
+          <tr><td><code>cv2.destroyAllWindows()</code></td><td>Close all OpenCV windows</td></tr>
+          <tr><td><code>cv2.resize(image, (width, height))</code></td><td>Resize an image to specified dimensions</td></tr>
+          <tr><td><code>cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)</code></td><td>Convert a colour image to grayscale</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">Complete Code Examples</div>
+        <p style="font-weight: bold; font-size: 13px; margin: 6px 0;">Loading and Displaying:</p>
+        <div class="formula">import cv2<br>image = cv2.imread('example.jpg')<br>cv2.imshow('original image', image)<br>cv2.waitKey(0)<br>cv2.destroyAllWindows()</div>
+
+        <p style="font-weight: bold; font-size: 13px; margin: 10px 0 6px;">Resizing to 300×300:</p>
+        <div class="formula">import cv2<br>image = cv2.imread('example.jpg')<br>resized_image = cv2.resize(image, (300, 300))<br>cv2.imshow('Resized Image', resized_image)<br>cv2.waitKey(0)<br>cv2.destroyAllWindows()</div>
+
+        <p style="font-weight: bold; font-size: 13px; margin: 10px 0 6px;">Converting to Grayscale:</p>
+        <div class="formula">import cv2<br>image = cv2.imread('example.jpg')<br>grayscale_image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)<br>cv2.imshow('Grayscale Image', grayscale_image)<br>cv2.waitKey(0)<br>cv2.destroyAllWindows()</div>
+        <div class="highlight">Grayscale reduces computational complexity. Color code used: <strong>cv2.COLOR_BGR2GRAY</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OBJECTIVE MCQ ANSWERS -->
+  <div class="section">
+    <div class="section-title">⭐ Key Answers for Objective Questions (Unit 3)</div>
+    <div class="section-body">
+      <ol>
+        <li>Field of study that helps computers "see" → <strong>Computer Vision</strong></li>
+        <li>Taking input image and outputting a class label = <strong>Image Classification</strong></li>
+        <li>Incorrect options: RGB colour code is NOT only for cameras; LESS pixels resembles original LESS (incorrect = iii &amp; iv)</li>
+        <li>Process of capturing a digital image using camera/scanner = <strong>Image Acquisition</strong></li>
+        <li>Algorithm for supervised learning in CV → <strong>KNN</strong> (K-means is unsupervised)</li>
+        <li>A computer sees an image as a series of → <strong>Pixels</strong></li>
+        <li>What empowers CV to drive intelligent decision-making → <strong>High-Level Processing</strong></li>
+        <li>In Feature Extraction, technique identifying abrupt pixel intensity changes = <strong>Edge Detection</strong></li>
+        <li>Incorrect statement about preprocessing: Edge detection and corner detection are NOT part of preprocessing (answer: d)</li>
+        <li>1 byte = <strong>8</strong> bits</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- QUICKFIRE SUMMARY -->
+<div id="quickfire" class="chapter">
+  <div class="chapter-header" style="background: linear-gradient(90deg, #4a148c, #6a1b9a);">
+    <h2>⚡ Quick-Fire Summary &amp; Exam Tips</h2>
+    <p>Last-minute revision — most important points from both units</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Unit 2 – Must Remember</div>
+    <div class="section-body">
+      <ul>
+        <li>John Rollins (IBM Analytics) → 10 steps → 5 modules → cyclical process</li>
+        <li>5W1H used in: Business Understanding, Data Requirements</li>
+        <li>Hardest stage = Data Preparation | Most iterative = Modelling to Feedback</li>
+        <li>Training set = known outcomes | Test set = evaluates the trained model</li>
+        <li>Train-Test Split → large datasets | Cross Validation → small datasets</li>
+        <li>No optimal split % | Common splits: 80-20, 70-30, 67-33</li>
+        <li>K-Fold: k=number of folds; each fold used once as holdout; 100% data used</li>
+        <li>TP+TN = correct predictions | FP = Type I Error | FN = Type II Error</li>
+        <li>RMSE preferred over MSE because same units as target variable</li>
+        <li>sklearn.model_selection → train_test_split | sklearn.metrics → evaluation metrics</li>
+        <li>Feature Engineering = part of Data Preparation (creating new variables from raw data)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Unit 3 – Must Remember</div>
+    <div class="section-body">
+      <ul>
+        <li>CV = Computer Vision = Machine Vision | Uses sensing devices + deep learning models</li>
+        <li>Pixel = Picture Element | 1 byte = 8 bits | Grayscale: 0=Black, 255=White</li>
+        <li>RGB: each channel 0–255 | Total colours = 16 million+</li>
+        <li>5 stages of CV process: Image Acquisition → Preprocessing → Feature Extraction → Detection/Segmentation → High-Level Processing</li>
+        <li>Preprocessing techniques: Noise Reduction, Image Normalization, Resizing/Cropping, Histogram Equalization</li>
+        <li>Edge detection, corner detection = Feature Extraction (NOT preprocessing)</li>
+        <li>CNNs perform feature extraction automatically in deep learning</li>
+        <li>KNN = supervised classification | K-means = unsupervised classification</li>
+        <li>Object Detection algorithms: R-CNN, R-FCN, YOLO, SSD</li>
+        <li>Semantic Segmentation = class-level (same class not differentiated)</li>
+        <li>Instance Segmentation = individual-level (same class objects differentiated)</li>
+        <li>Edge Detection technique is used in Image Segmentation</li>
+        <li>OpenCV: pip install opencv-python | imread, imshow, waitKey, destroyAllWindows, resize, cvtColor</li>
+        <li>Grayscale conversion code: cv2.COLOR_BGR2GRAY</li>
+        <li>4 Challenges: Reasoning &amp; Analytical, Image Acquisition Difficulty, Privacy &amp; Security, Duplicate &amp; False Content</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🎯 Common Exam Traps to Avoid</div>
+    <div class="section-body">
+      <ul>
+        <li>❌ MSE = "Median" Squared Error → ✅ <strong>MEAN</strong> Squared Error</li>
+        <li>❌ RMSE is same as MSE → ✅ RMSE is the <strong>square root</strong> of MSE</li>
+        <li>❌ Train-test split is for small datasets → ✅ It's for <strong>large datasets</strong></li>
+        <li>❌ K-Fold is for large datasets → ✅ It's for <strong>small datasets</strong></li>
+        <li>❌ Edge detection is preprocessing → ✅ It's <strong>Feature Extraction</strong></li>
+        <li>❌ "Less pixels = resembles original more" → ✅ <strong>More pixels = more detailed = more like original</strong></li>
+        <li>❌ RGB only for camera images → ✅ RGB is for <strong>all colour digital images</strong></li>
+        <li>❌ K in K-fold = only number of folds → ✅ K = number of subsets = number of folds = number of experiments — ALL of the above</li>
+        <li>❌ Data Science Methodology has 5 steps → ✅ It has <strong>10 steps</strong> (in 5 modules of 2 steps each)</li>
+        <li>❌ Semantic Segmentation differentiates individuals of same class → ✅ That's <strong>Instance Segmentation</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📝 Short Answer Quick Notes</div>
+    <div class="section-body">
+      <p style="font-weight: bold; margin-bottom: 6px;">What is Feature Engineering?</p>
+      <p>The process of selecting, modifying, or creating new features (variables) from raw data to improve the performance of machine learning models. It is a part of Data Preparation, which is the most time-consuming step in Data Science Methodology.</p>
+
+      <p style="font-weight: bold; margin: 12px 0 6px;">What is Model Validation and why is it important?</p>
+      <p>Model validation is the step conducted post model training to assess the effectiveness of the trained model using a testing dataset. It is important because it enhances model quality, reduces risk of errors, and prevents overfitting and underfitting.</p>
+
+      <p style="font-weight: bold; margin: 12px 0 6px;">Main difference between Classification and Detection?</p>
+      <p>Classification considers the image as a whole and determines its class (single label for entire image). Detection identifies the different objects in the image and classifies all of them separately, drawing bounding boxes around each.</p>
+
+      <p style="font-weight: bold; margin: 12px 0 6px;">Is Feedback necessary?</p>
+      <p>Yes. Feedback includes results from deployment, user and client feedback, and observations from the deployed environment. It helps refine the model and assess performance and impact. The process continues until satisfactory results are obtained. It makes the methodology cyclical and iterative.</p>
+    </div>
+  </div>
+</div>
+
+<div style="text-align: center; padding: 20px; color: #777; font-size: 13px; margin-top: 10px;">
+  All the best for your exam! You've got this 💪 — AI Student Handbook Class XII, Unit 2 &amp; Unit 3
+</div>
+
+</body>
+</html>
